@@ -1,9 +1,6 @@
 package com.davo.PruebaTecSupermercado.dto;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -11,9 +8,9 @@ import java.util.List;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-
+@Builder
 public class VentaDTO {
-    private long Id;
+    private long id;
     private LocalDate fecha;
     private String estado;
     private Double total;

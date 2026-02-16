@@ -1,16 +1,14 @@
 package com.davo.PruebaTecSupermercado.dto;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 @Setter
 @Getter
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 public class SucursalDTO {
-    private long Id;
+    private long id;
     private String nombre;
     private String direccion;
 }
