@@ -1,13 +1,13 @@
 package com.davo.PruebaTecSupermercado.mapper;
 
-import com.davo.PruebaTecSupermercado.dto.ProductoDTO;
 
+import com.davo.PruebaTecSupermercado.dto.ProductoDTO;
+import com.davo.PruebaTecSupermercado.dto.SucursalDTO;
+import com.davo.PruebaTecSupermercado.model.Producto;
 
 public class Mapper {
 
-    //mapeo de producto a producto DTO
-
-    public static ProductoDTO toDTO(Producto p){
+    public static ProductoDTO toDTO(Producto p) {
         if (p == null) return null;
 
         return ProductoDTO.builder()
@@ -15,12 +15,7 @@ public class Mapper {
                 .nombre(p.getNombre())
                 .categoria(p.getCategoria())
                 .precio(p.getPrecio())
+                .cantidad(p.getCantidad())
                 .build();
-
     }
-
-    //mapeo de venta a venta DTO
-
-    //mapeo de sucursal a sucursal DTO
-
 }

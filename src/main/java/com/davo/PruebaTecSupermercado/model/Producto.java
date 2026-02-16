@@ -11,11 +11,12 @@ import lombok.*;
 public class Producto {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long Id;
+    private long id;
     private String nombre;
     private String categoria;
     private Double precio;
     private int cantidad;
+
 
 
 }
