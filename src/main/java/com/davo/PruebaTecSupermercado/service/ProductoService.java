@@ -41,10 +41,22 @@ public class ProductoService implements IProductoService{
         Producto prod = repo.findById(id)
         .orElseThrow(() ->new NotFoundException("Producto no encontrado"));
 
+
+        prod.setNombre(productoDto.getNombre());
+        prod.setCategoria(prod.getCategoria());
+        prod.setCantidad(productoDto.getCantidad());
+        prod.setPrecio(productoDto.getPrecio());
+
+        return Mapper.toDTO(repo.save(prod));
     }
 
     @Override
     public void eliminarProducto(Long id) {
+        if (!repo.existsById(id)){
+            throw  new NotFoundException("Producto no encontrado para eliminar");
+        }
+        repo.deleteById(id);
+
 
     }
 }

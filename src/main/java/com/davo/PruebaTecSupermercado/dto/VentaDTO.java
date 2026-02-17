@@ -10,13 +10,12 @@ import java.util.List;
 @NoArgsConstructor
 @Builder
 public class VentaDTO {
-    private long id;
+    private Long id;
     private LocalDate fecha;
     private String estado;
-    private Double total;
 
     // datos de sucursal
-    private long idSucursal;
+    private Long idSucursal;
 
     //lista de detalle
     private List<DetalleVentaDTO> detalle;

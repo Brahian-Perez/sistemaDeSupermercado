@@ -8,7 +8,7 @@ import java.util.List;
 @Service
 public interface IVentaService {
     List<VentaDTO>traerVentas();
-    VentaDTO crearVenta(Long id, VentaDTO vetaDto);
+    VentaDTO crearVenta(VentaDTO ventaDto);
     VentaDTO actualizarVenta (Long id, VentaDTO ventaDtl);
-    void VentaDTO (Long id);
+    void eliminarVenta (Long id);
 }
