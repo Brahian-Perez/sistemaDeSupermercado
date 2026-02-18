@@ -13,6 +13,7 @@ import java.util.List;
 @Getter @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@Entity
 public class Venta {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -23,6 +24,7 @@ public class Venta {
     @ManyToOne
     private Sucursal sucursal;
 
-    @OneToMany (mappedBy = "venta")
+    @OneToMany (mappedBy = "venta", cascade = CascadeType.ALL,
+    orphanRemoval = true,fetch = FetchType.EAGER)
     private List<DetalleVenta> detalle = new ArrayList<>();
 }

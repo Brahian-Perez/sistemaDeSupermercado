@@ -25,7 +25,7 @@ public class SucursalController {
     @PostMapping
     public  ResponseEntity<SucursalDTO>create (@RequestBody SucursalDTO dto){
         SucursalDTO created= sucursalService.crearSucursal(dto);
-        return ResponseEntity.created(URI.create("/api/sucursales/" + created.getId()))
+        return ResponseEntity.created(URI.create("/api/sucursales/"+ created.getId()))
                 .body(created);
     }
     @PutMapping("/{id}")

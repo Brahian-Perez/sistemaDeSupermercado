@@ -8,9 +8,10 @@ import lombok.*;
 @NoArgsConstructor
 @Builder
 public class DetalleVentaDTO {
-    private long id;
-    private String nombreProducto;
-    private Integer cantProducto;
+    private Long id;
+    private Long idProducto;
+  //  private String nombreProducto;
+    private int cantProducto;
     private Double precio;
     private Double subtotal;
 

@@ -12,7 +12,7 @@ import org.springframework.data.crossstore.ChangeSetPersister;
 import org.springframework.stereotype.Service;
 import java.util.List;
 @Service
-public class ProductoService implements IProductoService{
+public class ProductoService implements IProductoService {
 
     @Autowired
     private ProductoRepocitory repo;
@@ -24,26 +24,43 @@ public class ProductoService implements IProductoService{
 
     @Override
     public ProductoDTO crearProducto(ProductoDTO productoDto) {
-         Producto prod = Producto.builder()
-                .id(productoDto.getId())
+        Producto prod = Producto.builder()
                 .nombre(productoDto.getNombre())
                 .categoria(productoDto.getCategoria())
                 .precio(productoDto.getPrecio())
                 .cantidad(productoDto.getCantidad())
                 .build();
-        return Mapper.toDTO(repo.save(prod));
 
+        return Mapper.toDTO(repo.save(prod));
+    }
+
+    //METODO PARA LISTAS
+    @Override
+    public List<ProductoDTO> crearProductos(List<ProductoDTO> productos) {
+
+        List<Producto> entidades = productos.stream()
+                .map(dto -> Producto.builder()
+                        .nombre(dto.getNombre())
+                        .categoria(dto.getCategoria())
+                        .precio(dto.getPrecio())
+                        .cantidad(dto.getCantidad())
+                        .build())
+                .toList();
+
+        return repo.saveAll(entidades)
+                .stream()
+                .map(Mapper::toDTO)
+                .toList();
     }
 
     @Override
     public ProductoDTO actualizarProducto(Long id, ProductoDTO productoDto) {
-      //primero buscar si si existe el producto
-        Producto prod = repo.findById(id)
-        .orElseThrow(() ->new NotFoundException("Producto no encontrado"));
 
+        Producto prod = repo.findById(id)
+                .orElseThrow(() -> new NotFoundException("Producto no encontrado"));
 
         prod.setNombre(productoDto.getNombre());
-        prod.setCategoria(prod.getCategoria());
+        prod.setCategoria(productoDto.getCategoria());
         prod.setCantidad(productoDto.getCantidad());
         prod.setPrecio(productoDto.getPrecio());
 
@@ -51,12 +68,10 @@ public class ProductoService implements IProductoService{
     }
 
     @Override
-    public static void eliminarProducto(Long id) {
-        if (!repo.existsById(id)){
-            throw  new NotFoundException("Producto no encontrado para eliminar");
+    public void eliminarProducto(Long id) {
+        if (!repo.existsById(id)) {
+            throw new NotFoundException("Producto no encontrado para eliminar");
         }
         repo.deleteById(id);
-
-
     }
 }

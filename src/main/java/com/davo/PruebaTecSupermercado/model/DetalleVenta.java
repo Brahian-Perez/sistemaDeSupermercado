@@ -8,23 +8,26 @@ import lombok.Setter;
 
 import java.time.LocalDate;
 
-@Getter @Setter
-@AllArgsConstructor
+@Entity
+@Getter
+@Setter
 @NoArgsConstructor
+@AllArgsConstructor
 
 public class DetalleVenta {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long Id;
+    private Long id;
 
-    // venta
-    @ManyToOne
-    private Venta venta;
-
-    // producto
-    @ManyToOne
-    private Producto nombreProducto;
-    private Integer cantProducto;
     private Double precio;
+    private int cantProducto;
 
+    @ManyToOne
+    @JoinColumn(name = "producto_id")
+    private Producto producto;
+
+    @ManyToOne
+    @JoinColumn(name = "venta_id")
+    private Venta venta;
 }

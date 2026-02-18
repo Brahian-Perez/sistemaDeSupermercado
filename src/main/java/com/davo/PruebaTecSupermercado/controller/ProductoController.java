@@ -14,28 +14,37 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/productos")
 public class ProductoController {
+
     @Autowired
     private IProductoService productoService;
-     @GetMapping
-    public ResponseEntity<List<ProductoDTO>>traerProducto(){
-         return ResponseEntity.ok(productoService.traerProductos());
 
-     }
-     @PostMapping
-    public ResponseEntity<ProductoDTO>crearProducto(@RequestBody ProductoDTO dto){
-       ProductoDTO creado = productoService.crearProducto(dto);
-       return ResponseEntity.created(URI.create("/api/productos"+creado.getId())).body(creado);
-
-}
-    @PutMapping("/{id}")
-    public ResponseEntity<ProductoDTO>actualizarProducto (@PathVariable Long id,
-                                                          @RequestBody ProductoDTO dto){
-         return ResponseEntity.ok(productoService.actualizarProducto(id, dto));
+    @GetMapping
+    public ResponseEntity<List<ProductoDTO>> traerProducto() {
+        return ResponseEntity.ok(productoService.traerProductos());
     }
+
+    @PostMapping
+    public ResponseEntity<ProductoDTO> crearProducto(@RequestBody ProductoDTO dto) {
+        ProductoDTO creado = productoService.crearProducto(dto);
+        return ResponseEntity.created(URI.create("/api/productos/" + creado.getId())).body(creado);
+    }
+
+    // ENDPOINT PARA LISTAS
+    @PostMapping("/lote")
+    public ResponseEntity<List<ProductoDTO>> crearProductos(@RequestBody List<ProductoDTO> productos) {
+        return ResponseEntity.ok(productoService.crearProductos(productos));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<ProductoDTO> actualizarProducto(@PathVariable Long id,
+                                                          @RequestBody ProductoDTO dto) {
+        return ResponseEntity.ok(productoService.actualizarProducto(id, dto));
+    }
+
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void>borrarProducto (@PathVariable Long id){
-        ProductoService.eliminarProducto(id);
+    public ResponseEntity<Void> borrarProducto(@PathVariable Long id) {
+        productoService.eliminarProducto(id);
         return ResponseEntity.noContent().build();
     }
-
 }
+

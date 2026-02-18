@@ -21,5 +21,5 @@ public class VentaDTO {
     private List<DetalleVentaDTO> detalle;
 
     //total de venta
-    private Double Total;
+    private Double total;
 }

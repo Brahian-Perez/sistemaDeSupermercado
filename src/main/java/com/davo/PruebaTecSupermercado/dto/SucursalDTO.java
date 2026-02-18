@@ -8,7 +8,7 @@ import lombok.*;
 @AllArgsConstructor
 @Builder
 public class SucursalDTO {
-    private long id;
+    private Long id;
     private String nombre;
     private String direccion;
 }
