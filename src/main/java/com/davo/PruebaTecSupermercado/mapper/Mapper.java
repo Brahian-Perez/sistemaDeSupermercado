@@ -48,11 +48,12 @@ public class Mapper {
     public static VentaDTO toDTO(Venta venta) {
         if (venta == null) return null;
 
-        // Mapear detalles
         var detallesDTO = venta.getDetalle().stream()
                 .map(det -> DetalleVentaDTO.builder()
                         .id(det.getId())
                         .idProducto(det.getProducto().getId())
+                        .nombreProducto(det.getProducto().getNombre())
+                        .categoria(det.getProducto().getCategoria())
                         .cantProducto(det.getCantProducto())
                         .precio(det.getPrecio())
                         .subtotal(det.getPrecio() * det.getCantProducto())
@@ -60,7 +61,6 @@ public class Mapper {
                 )
                 .toList();
 
-        // Calcular total automático
         double total = detallesDTO.stream()
                 .map(DetalleVentaDTO::getSubtotal)
                 .reduce(0.0, Double::sum);

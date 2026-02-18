@@ -13,7 +13,7 @@ import java.util.List;
 
 
 @Service
-public class SucursalService implements ISucursalService{
+public class SucursalService implements ISucursalService {
 
     @Autowired
     private SucursalRepository repo;
@@ -23,36 +23,40 @@ public class SucursalService implements ISucursalService{
         return repo.findAll()
                 .stream()
                 .map(Mapper::toDTO)
-                .toList();}
+                .toList();
+    }
 
     @Override
     public SucursalDTO crearSucursal(SucursalDTO sucursalDto) {
+        Sucursal suc = Sucursal.builder()
+                .nombre(sucursalDto.getNombre())
+                .direccion(sucursalDto.getDireccion())
+                .build();
 
-    Sucursal suc = Sucursal.builder()
-            .id(sucursalDto.getId())
-            .nombre(sucursalDto.getNombre())
-            .direccion(sucursalDto.getDireccion())
-            .build();
-
-    return Mapper.toDTO(repo.save(suc));
-   }
+        return Mapper.toDTO(repo.save(suc));
+    }
 
     @Override
     public SucursalDTO actualizarSucursal(Long id, SucursalDTO sucursalDto) {
-
         Sucursal suc = repo.findById(id)
                 .orElseThrow(() -> new NotFoundException("Sucursal no encontrada para actualizar"));
-                        suc.setNombre(sucursalDto.getNombre());
-                        suc.setDireccion(suc.getDireccion());
-                        return Mapper.toDTO(repo.save(suc));
 
+        if (sucursalDto.getNombre() != null) {
+            suc.setNombre(sucursalDto.getNombre());
+        }
+
+        if (sucursalDto.getDireccion() != null) {
+            suc.setDireccion(sucursalDto.getDireccion());
+        }
+
+        return Mapper.toDTO(repo.save(suc));
     }
 
     @Override
     public void eliminarSucursal(Long id) {
-        if (!repo.existsById(id))
-            throw new NotFoundException("Sucursal no encontrada");
-        repo.deleteById(id);
+        Sucursal suc = repo.findById(id)
+                .orElseThrow(() -> new NotFoundException("Sucursal no encontrada para eliminar"));
 
+        repo.delete(suc);
     }
 }

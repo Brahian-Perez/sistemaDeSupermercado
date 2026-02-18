@@ -22,12 +22,12 @@ public class DetalleVenta {
 
     private Double precio;
     private int cantProducto;
-
-    @ManyToOne
-    @JoinColumn(name = "producto_id")
+//venta
+    @ManyToOne (fetch = FetchType.LAZY)
+    @JoinColumn(name = "VentaId")
     private Producto producto;
-
-    @ManyToOne
-    @JoinColumn(name = "venta_id")
+//producto
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "producroId")
     private Venta venta;
 }

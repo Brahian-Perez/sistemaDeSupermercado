@@ -19,7 +19,9 @@ public class ProductoService implements IProductoService {
 
     @Override
     public List<ProductoDTO> traerProductos() {
-        return repo.findAll().stream().map(Mapper::toDTO).toList();
+        return repo.findAll().stream()
+                .map(Mapper::toDTO)
+                .toList();
     }
 
     @Override
@@ -34,10 +36,8 @@ public class ProductoService implements IProductoService {
         return Mapper.toDTO(repo.save(prod));
     }
 
-    //METODO PARA LISTAS
     @Override
     public List<ProductoDTO> crearProductos(List<ProductoDTO> productos) {
-
         List<Producto> entidades = productos.stream()
                 .map(dto -> Producto.builder()
                         .nombre(dto.getNombre())
@@ -47,15 +47,13 @@ public class ProductoService implements IProductoService {
                         .build())
                 .toList();
 
-        return repo.saveAll(entidades)
-                .stream()
+        return repo.saveAll(entidades).stream()
                 .map(Mapper::toDTO)
                 .toList();
     }
 
     @Override
     public ProductoDTO actualizarProducto(Long id, ProductoDTO productoDto) {
-
         Producto prod = repo.findById(id)
                 .orElseThrow(() -> new NotFoundException("Producto no encontrado"));
 
@@ -69,9 +67,8 @@ public class ProductoService implements IProductoService {
 
     @Override
     public void eliminarProducto(Long id) {
-        if (!repo.existsById(id)) {
-            throw new NotFoundException("Producto no encontrado para eliminar");
-        }
-        repo.deleteById(id);
+        Producto prod = repo.findById(id)
+                .orElseThrow(() -> new NotFoundException("Producto no encontrado para eliminar"));
+        repo.delete(prod);
     }
 }

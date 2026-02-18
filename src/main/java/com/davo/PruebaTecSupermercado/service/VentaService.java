@@ -33,7 +33,6 @@ public class VentaService implements IVentaService {
 
     @Override
     public List<VentaDTO> traerVentas() {
-
         List<Venta> ventas = ventaRepo.findAll();
         List<VentaDTO> ventasDto = new ArrayList<>();
 
@@ -46,90 +45,81 @@ public class VentaService implements IVentaService {
 
     @Override
     public VentaDTO crearVenta(VentaDTO ventaDto) {
-
-        // 🔹 Validaciones básicas
         if (ventaDto == null) throw new RuntimeException("VentaDTO es null");
-        if (ventaDto.getIdSucursal() == null)
-            throw new RuntimeException("Debe indicar la sucursal");
+        if (ventaDto.getIdSucursal() == null) throw new RuntimeException("Debe indicar la sucursal");
         if (ventaDto.getDetalle() == null || ventaDto.getDetalle().isEmpty())
             throw new RuntimeException("Debe incluir al menos un producto");
 
-        // 🔹 Buscar sucursal
+        // Buscar sucursal
         Sucursal suc = sucursalRepo.findById(ventaDto.getIdSucursal())
                 .orElseThrow(() -> new NotFoundException("Sucursal no encontrada"));
 
-        // 🔹 Crear venta
-        Venta vent = new Venta();
-        vent.setFecha(ventaDto.getFecha());
-        vent.setEstado(ventaDto.getEstado());
-        vent.setSucursal(suc);
+        // Crear venta
+        Venta venta = new Venta();
+        venta.setFecha(ventaDto.getFecha());
+        venta.setEstado(ventaDto.getEstado());
+        venta.setSucursal(suc);
 
         List<DetalleVenta> detalles = new ArrayList<>();
         double total = 0;
 
-        // 🔹 Procesar detalles
+        // Procesar cada detalle
         for (DetalleVentaDTO detDTO : ventaDto.getDetalle()) {
-
-            Producto p = productoRepo.findById(detDTO.getIdProducto())
+            Producto producto = productoRepo.findById(detDTO.getIdProducto())
                     .orElseThrow(() -> new NotFoundException("Producto no encontrado"));
 
-            // Validar stock
-            if (p.getCantidad() < detDTO.getCantProducto()) {
-                throw new RuntimeException("Stock insuficiente de: " + p.getNombre());
+            if (producto.getCantidad() < detDTO.getCantProducto()) {
+                throw new RuntimeException("Stock insuficiente de: " + producto.getNombre());
             }
 
-            // Descontar inventario
-            p.setCantidad(p.getCantidad() - detDTO.getCantProducto());
-            productoRepo.save(p);
+            // Descontar stock
+            producto.setCantidad(producto.getCantidad() - detDTO.getCantProducto());
+            productoRepo.save(producto);
 
-            // Crear detalle
-            DetalleVenta detalleVent = new DetalleVenta();
-            detalleVent.setPrecio(detDTO.getPrecio());
-            detalleVent.setCantProducto(detDTO.getCantProducto());
-            detalleVent.setProducto(p);
-            detalleVent.setVenta(vent);
+            // Crear detalle de venta
+            DetalleVenta detalle = new DetalleVenta();
+            detalle.setProducto(producto);
+            detalle.setCantProducto(detDTO.getCantProducto());
+            detalle.setPrecio(detDTO.getPrecio());
+            detalle.setVenta(venta);
+
+            detalles.add(detalle);
 
             total += detDTO.getPrecio() * detDTO.getCantProducto();
-
-            detalles.add(detalleVent);
         }
 
-        // 🔹 Asignar detalles y total
-        vent.setDetalle(detalles);
-        vent.setTotal(total);
+        venta.setDetalle(detalles);
+        venta.setTotal(total);
 
-        // 🔹 Guardar venta
-        ventaRepo.save(vent);
+        venta = ventaRepo.save(venta);
 
-        return Mapper.toDTO(vent);
+        return Mapper.toDTO(venta);
     }
 
     @Override
     public VentaDTO actualizarVenta(Long id, VentaDTO ventaDto) {
-
-        Venta v = ventaRepo.findById(id)
+        Venta venta = ventaRepo.findById(id)
                 .orElseThrow(() -> new RuntimeException("Venta no encontrada"));
 
-        if (ventaDto.getFecha() != null) v.setFecha(ventaDto.getFecha());
-        if (ventaDto.getEstado() != null) v.setEstado(ventaDto.getEstado());
-        if (ventaDto.getTotal() != null) v.setTotal(ventaDto.getTotal());
+        if (ventaDto.getFecha() != null) venta.setFecha(ventaDto.getFecha());
+        if (ventaDto.getEstado() != null) venta.setEstado(ventaDto.getEstado());
+        if (ventaDto.getTotal() != null) venta.setTotal(ventaDto.getTotal());
 
         if (ventaDto.getIdSucursal() != null) {
             Sucursal suc = sucursalRepo.findById(ventaDto.getIdSucursal())
                     .orElseThrow(() -> new NotFoundException("Sucursal no encontrada"));
-            v.setSucursal(suc);
+            venta.setSucursal(suc);
         }
 
-        ventaRepo.save(v);
-        return Mapper.toDTO(v);
+        venta = ventaRepo.save(venta);
+        return Mapper.toDTO(venta);
     }
 
     @Override
     public void eliminarVenta(Long id) {
-
-        Venta v = ventaRepo.findById(id)
+        Venta venta = ventaRepo.findById(id)
                 .orElseThrow(() -> new RuntimeException("Venta no encontrada"));
 
-        ventaRepo.delete(v);
+        ventaRepo.delete(venta);
     }
 }
