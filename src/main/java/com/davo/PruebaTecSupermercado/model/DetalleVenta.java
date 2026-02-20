@@ -24,10 +24,10 @@ public class DetalleVenta {
     private int cantProducto;
 //venta
     @ManyToOne (fetch = FetchType.LAZY)
-    @JoinColumn(name = "VentaId")
+    @JoinColumn(name = "productoId")
     private Producto producto;
 //producto
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "producroId")
+    @JoinColumn(name = "ventaId")
     private Venta venta;
 }

@@ -18,8 +18,8 @@ public class Producto {
     private String categoria;
     @Column (name = "PRECIO", nullable = false, unique = false)
     private Double precio;
-    @Column (name = "CANTIDA", nullable = false, unique = false)
-    private int cantidad;
+    @Column (name = "CANTIDAD", nullable = false, unique = false)
+    private Integer cantidad;
 
 
 

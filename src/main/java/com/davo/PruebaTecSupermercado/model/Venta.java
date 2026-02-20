@@ -17,7 +17,7 @@ import java.util.List;
 public class Venta {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long Id;
+    private long id;
     private LocalDate fecha;
     private String estado;
     private Double total;

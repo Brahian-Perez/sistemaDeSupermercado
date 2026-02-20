@@ -27,7 +27,8 @@ public class Mapper {
                 .precio(p.getPrecio())
                 .cantidad(p.getCantidad())
                 .build();
-    }
+
+       }
 
     // =========================
     // Sucursal -> SucursalDTO
@@ -73,5 +74,6 @@ public class Mapper {
                 .detalle(detallesDTO)
                 .total(total)
                 .build();
+
     }
 }
